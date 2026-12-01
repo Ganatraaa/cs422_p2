@@ -2,6 +2,7 @@
 {% extends "base.html" %}
 {% block title %}{{ show['artist'] }}{% endblock %}
 {% block content %}
+<div class="show-layout">
 <article class="show-detail">
   <h1><a href="{{ url_for('artist_page', artist=show['artist']) }}">{{ show['artist'] }}</a></h1>
   <p class="show-when">{{ show['show_date']|nice_date }} at {{ show['start_time']|nice_time }}</p>
@@ -25,7 +26,7 @@
   {% for comment in comments %}
   <div class="comment">
     <span class="comment-user">{{ comment['username'] }}</span>
-    <span class="comment-time">{{ comment['created_at'] }}</span>
+    <span class="comment-time">{{ comment['created_at'][:16] }} UTC</span>
     <p class="comment-body">{{ comment['body'] }}</p>
     {% if g.user and g.user['id'] == comment['user_id'] %}
     <form class="inline" method="post" action="{{ url_for('delete_comment', comment_id=comment['id']) }}">
@@ -46,4 +47,5 @@
   <p><a href="{{ url_for('login', next=request.path) }}">Log in</a> to comment.</p>
   {% endif %}
 </section>
+</div>
 {% endblock %}

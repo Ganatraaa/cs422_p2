@@ -1,0 +1,13 @@
+{# login.html: log in to a local account #}
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<h1>Log in</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form class="account-form" method="post">
+  <label>Username <input name="username" value="{{ username }}" required></label>
+  <label>Password <input type="password" name="password" required></label>
+  <button type="submit">Log in</button>
+</form>
+<p>New here? <a href="{{ url_for('register') }}">Create an account</a>.</p>
+{% endblock %}

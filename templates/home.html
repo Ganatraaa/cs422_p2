@@ -1,0 +1,10 @@
+{# home.html: upcoming shows, soonest first #}
+{% extends "base.html" %}
+{% block content %}
+<h1>Upcoming shows in Eugene</h1>
+{% if shows %}
+  {% include "_show_list.html" %}
+{% else %}
+  <p class="empty">There are no upcoming shows yet. <a href="{{ url_for('post_show') }}">Post one</a>.</p>
+{% endif %}
+{% endblock %}

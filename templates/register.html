@@ -1,0 +1,13 @@
+{# register.html: create a local account #}
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<h1>Create an account</h1>
+{% for error in errors %}<p class="error">{{ error }}</p>{% endfor %}
+<form class="account-form" method="post">
+  <label>Username (required) <input name="username" value="{{ username }}" required></label>
+  <label>Password (required, at least 6 characters) <input type="password" name="password" required></label>
+  <button type="submit">Create account</button>
+</form>
+<p>Already have an account? <a href="{{ url_for('login') }}">Log in</a>.</p>
+{% endblock %}

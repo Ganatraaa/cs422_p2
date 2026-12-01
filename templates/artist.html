@@ -1,0 +1,11 @@
+{# artist.html: one artist's upcoming shows #}
+{% extends "base.html" %}
+{% block title %}{{ artist }}{% endblock %}
+{% block content %}
+<h1>Upcoming shows by {{ artist }}</h1>
+{% if shows %}
+  {% include "_show_list.html" %}
+{% else %}
+  <p class="empty">{{ artist }} has no upcoming shows.</p>
+{% endif %}
+{% endblock %}

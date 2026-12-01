@@ -1,0 +1,49 @@
+{# show.html: one show's details and its comments #}
+{% extends "base.html" %}
+{% block title %}{{ show['artist'] }}{% endblock %}
+{% block content %}
+<article class="show-detail">
+  <h1><a href="{{ url_for('artist_page', artist=show['artist']) }}">{{ show['artist'] }}</a></h1>
+  <p class="show-when">{{ show['show_date']|nice_date }} at {{ show['start_time']|nice_time }}</p>
+  <p class="show-where">{{ show['location'] }}</p>
+  {% if show['description'] %}<p class="show-description">{{ show['description'] }}</p>{% endif %}
+  <p class="show-poster">Posted by {{ show['poster'] }}</p>
+  <p><a href="{{ url_for('artist_page', artist=show['artist']) }}">More upcoming shows by {{ show['artist'] }}</a></p>
+  {% if can_change %}
+  <div class="owner-actions">
+    <a href="{{ url_for('edit_show', show_id=show['id']) }}">Edit</a>
+    <form class="inline" method="post" action="{{ url_for('delete_show', show_id=show['id']) }}"
+          onsubmit="return confirm('Delete this show and its comments?');">
+      <button type="submit">Delete</button>
+    </form>
+  </div>
+  {% endif %}
+</article>
+
+<section id="comments" class="comments">
+  <h2>Comments</h2>
+  {% for comment in comments %}
+  <div class="comment">
+    <span class="comment-user">{{ comment['username'] }}</span>
+    <span class="comment-time">{{ comment['created_at'] }}</span>
+    <p class="comment-body">{{ comment['body'] }}</p>
+    {% if g.user and g.user['id'] == comment['user_id'] %}
+    <form class="inline" method="post" action="{{ url_for('delete_comment', comment_id=comment['id']) }}">
+      <button type="submit" class="link-button">Delete</button>
+    </form>
+    {% endif %}
+  </div>
+  {% else %}
+  <p class="empty">No comments yet.</p>
+  {% endfor %}
+
+  {% if g.user %}
+  <form class="comment-form" method="post" action="{{ url_for('add_comment', show_id=show['id']) }}">
+    <label>Add a comment <textarea name="body" rows="3" maxlength="1000" required></textarea></label>
+    <button type="submit">Post comment</button>
+  </form>
+  {% else %}
+  <p><a href="{{ url_for('login', next=request.path) }}">Log in</a> to comment.</p>
+  {% endif %}
+</section>
+{% endblock %}

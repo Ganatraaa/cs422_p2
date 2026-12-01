@@ -1,0 +1,22 @@
+{# search.html: search upcoming shows by artist, date, and location #}
+{% extends "base.html" %}
+{% block title %}Search shows{% endblock %}
+{% block content %}
+<h1>Search shows</h1>
+<form class="search-form" method="get" action="{{ url_for('search_page') }}">
+  <input type="hidden" name="submitted" value="1">
+  <label>Artist <input name="artist" value="{{ artist }}" placeholder="e.g. Juniper"></label>
+  <label>Date <input type="date" name="date" value="{{ show_date }}"></label>
+  <label>Location <input name="location" value="{{ location }}" placeholder="e.g. Ferry Street"></label>
+  <button type="submit">Search</button>
+</form>
+{% for error in errors %}<p class="error">{{ error }}</p>{% endfor %}
+{% if searched and not errors %}
+  {% if results %}
+    <p class="result-count">{{ results|length }} upcoming show{{ '' if results|length == 1 else 's' }} found.</p>
+    {% with shows = results %}{% include "_show_list.html" %}{% endwith %}
+  {% else %}
+    <p class="empty">No upcoming shows match your search.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

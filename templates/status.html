@@ -1,0 +1,12 @@
+{# status.html: whether each module and the database are working #}
+{% extends "base.html" %}
+{% block title %}System status{% endblock %}
+{% block content %}
+<h1>System status</h1>
+<table class="status-table">
+  <tr><th>Module</th><th>Status</th><th>Detail</th></tr>
+  {% for name, ok, detail in results %}
+  <tr class="{{ 'ok' if ok else 'fail' }}"><td>{{ name }}</td><td>{{ 'Working' if ok else 'FAILED' }}</td><td>{{ detail }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

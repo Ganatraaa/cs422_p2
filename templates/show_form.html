@@ -1,0 +1,23 @@
+{# show_form.html: post a new show, or edit one you posted #}
+{% extends "base.html" %}
+{% block title %}{{ 'Edit show' if editing else 'Post a show' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Edit show' if editing else 'Post a show' }}</h1>
+{% for error in errors %}<p class="error">{{ error }}</p>{% endfor %}
+{% if duplicate %}
+  <p class="warning">A show by {{ duplicate['artist'] }} on {{ duplicate['show_date']|nice_date }} at
+  {{ duplicate['location'] }} is already listed (<a href="{{ url_for('show_detail', show_id=duplicate['id']) }}">view it</a>).
+  If this is a different show, check the box below and post again.</p>
+{% endif %}
+<form class="show-form" method="post">
+  <label>Artist or band (required) <input name="artist" value="{{ form['artist'] or '' }}" maxlength="100" required></label>
+  <label>Date (required) <input type="date" name="show_date" value="{{ form['show_date'] or '' }}" required></label>
+  <label>Start time (required) <input type="time" name="start_time" value="{{ form['start_time'] or '' }}" required></label>
+  <label>Location (required) <input name="location" value="{{ form['location'] or '' }}" maxlength="150" required></label>
+  <label>Description <textarea name="description" rows="4" maxlength="2000">{{ form['description'] or '' }}</textarea></label>
+  {% if duplicate %}
+    <label class="checkbox"><input type="checkbox" name="confirm_duplicate" value="yes"> This is a different show, post it anyway</label>
+  {% endif %}
+  <button type="submit">{{ 'Save changes' if editing else 'Post show' }}</button>
+</form>
+{% endblock %}

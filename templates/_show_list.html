@@ -1,0 +1,10 @@
+{# _show_list.html: a list of shows, used by the home, search, and artist pages #}
+<ul class="show-list">
+  {% for show in shows %}
+  <li class="show-card">
+    <a class="show-artist" href="{{ url_for('show_detail', show_id=show['id']) }}">{{ show['artist'] }}</a>
+    <span class="show-when">{{ show['show_date']|nice_date }} at {{ show['start_time']|nice_time }}</span>
+    <span class="show-where">{{ show['location'] }}</span>
+  </li>
+  {% endfor %}
+</ul>
